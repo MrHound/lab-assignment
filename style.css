@@ -1,3 +1,19 @@
+/* Fade-in Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero.animate .hero-content {
+    animation: fadeIn 1s ease-out forwards;
+}
+
 /* Color Scheme and Modern Fonts */
 :root {
     --bg-color: #f4f4f9;
@@ -59,9 +75,14 @@ nav a.active {
 main {
     flex: 1;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
     padding: 2rem;
+}
+
+.hero {
+    justify-content: center;
 }
 
 .hero-content,
@@ -72,6 +93,41 @@ main {
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
     max-width: 600px;
     text-align: center;
+}
+
+.intro-card {
+    margin-bottom: 2rem;
+}
+
+.travel-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    max-width: 900px;
+    width: 100%;
+}
+
+.grid-item {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.grid-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.grid-item h3 {
+    color: var(--primary-color);
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+}
+
+.grid-item p {
+    margin: 0;
 }
 
 h1,
